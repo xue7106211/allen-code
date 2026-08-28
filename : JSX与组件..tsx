@@ -22,7 +22,6 @@ const tokens = [
   },
 ];
 
-
 /**
  * 函数声明语法：
  * function 函数名(参数) {
@@ -40,18 +39,15 @@ function TokenLabel({ name, description }: TokenLabelProps) {
 
 /**
  * App 组件
+ * -
+ * map 逐项取出 tokens 中的对象，把当前对象临时命名为 token，再通过 return 生成一个 TokenLabel；
+ * key 用于 React 识别身份，{...token} 用于传递当前对象中的 Props。
  */
 function App() {
   return (
     <>
       {tokens.map((token) => {
-        return (
-          <TokenLabel
-            key={token.name}
-            name={token.name}
-            description={token.description}
-          />
-        );
+        return <TokenLabel key={token.name} {...token} />;
       })}
     </>
   );
